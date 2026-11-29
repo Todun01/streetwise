@@ -10,3 +10,19 @@ export const AlertIcon = ({ className = "size-4" }: IconProps) => (
     />
   </svg>
 );
+
+/** An open eye: "the password is hidden, click to show it". */
+export const EyeIcon = ({ className = "size-5" }: IconProps) => (
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M1.8 10S4.7 4.5 10 4.5 18.2 10 18.2 10 15.3 15.5 10 15.5 1.8 10 1.8 10Z" />
+    <circle cx="10" cy="10" r="2.4" />
+  </svg>
+);
+
+/** A crossed-out eye: "the password is showing, click to hide it". */
+export const EyeOffIcon = ({ className = "size-5" }: IconProps) => (
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M8.2 4.7A8 8 0 0 1 10 4.5c5.3 0 8.2 5.5 8.2 5.5a14 14 0 0 1-2.4 3M5.4 6.2A14 14 0 0 0 1.8 10S4.7 15.5 10 15.5c1 0 1.9-.2 2.7-.5" />
+    <path d="M8.3 8.3a2.4 2.4 0 0 0 3.4 3.4M3 3l14 14" />
+  </svg>
+);

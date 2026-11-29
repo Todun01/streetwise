@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { signInSchema, type SignInValues } from "../schema";
+import { PasswordField } from "./password-field";
 import { TextField } from "./text-field";
 
 export function LoginForm() {
@@ -13,7 +14,7 @@ export function LoginForm() {
     formState: { errors, isSubmitSuccessful },
   } = useForm<SignInValues>({
     resolver: zodResolver(signInSchema),
-    defaultValues: { email: "" },
+    defaultValues: { email: "", password: "" },
   });
 
   function onSubmit(values: SignInValues) {
@@ -33,12 +34,20 @@ export function LoginForm() {
         {...register("email")}
       />
 
+      <PasswordField
+        label="Password"
+        autoComplete="current-password"
+        placeholder="Your password"
+        error={errors.password?.message}
+        {...register("password")}
+      />
+
       <Button type="submit" className="min-h-12 w-full text-base font-semibold">
         Sign in
       </Button>
 
-      {/* TEMPORARY: proves the check passed. We delete this when sign-in works for real. */}
-      {isSubmitSuccessful && <p className="text-sm text-success">That looks like a valid email.</p>}
+      {/* TEMPORARY: proves the checks passed. We delete this when sign-in works for real. */}
+      {isSubmitSuccessful && <p className="text-sm text-success">Both boxes are filled in.</p>}
     </form>
   );
 }
