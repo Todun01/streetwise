@@ -7,11 +7,26 @@ import { z } from "zod";
 
 const email = z.string().trim().min(1, "Enter your email address").email("That doesn't look like an email address");
 
+/** The rules for a NEW password. Sign-in only asks for "something", because old passwords may predate new rules. */
+const newPassword = z
+  .string()
+  .min(8, "Use at least 8 characters")
+  .regex(/[A-Za-z]/, "Include at least one letter")
+  .regex(/\d/, "Include at least one number");
+
 export const signInSchema = z.object({
   email,
-  // Sign-in only checks that SOMETHING was typed. The server decides if it is right,
-  // and old passwords may have been made under different rules.
+  // Sign-in only checks that SOMETHING was typed. The server decides if it is right.
   password: z.string().min(1, "Enter your password"),
 });
 
+export const signUpSchema = z.object({
+  firstName: z.string().trim().min(1, "Enter your first name").max(50, "That's a bit long"),
+  lastName: z.string().trim().min(1, "Enter your last name").max(50, "That's a bit long"),
+  email,
+  password: newPassword,
+  acceptTerms: z.boolean().refine((v) => v, "Please accept the Terms and Privacy Policy to continue"),
+});
+
 export type SignInValues = z.infer<typeof signInSchema>;
+export type SignUpValues = z.infer<typeof signUpSchema>;

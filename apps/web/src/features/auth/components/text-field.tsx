@@ -1,6 +1,16 @@
 import { forwardRef, useId, type InputHTMLAttributes, type ReactNode } from "react";
 import { AlertIcon } from "./icons";
 
+/** The red line under a box (or under a checkbox). */
+export function FieldError({ id, children }: { id?: string; children: ReactNode }) {
+  return (
+    <p id={id} role="alert" className="mt-1.5 flex items-start gap-1.5 text-sm text-danger">
+      <AlertIcon className="mt-0.5 size-4 shrink-0" />
+      {children}
+    </p>
+  );
+}
+
 type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   /** The words above the box. Every box needs one: placeholders are not labels. */
   label: string;
@@ -48,10 +58,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
       </div>
 
       {error ? (
-        <p id={messageId} role="alert" className="mt-1.5 flex items-start gap-1.5 text-sm text-danger">
-          <AlertIcon className="mt-0.5 size-4 shrink-0" />
-          {error}
-        </p>
+        <FieldError id={messageId}>{error}</FieldError>
       ) : hint ? (
         <p id={messageId} className="mt-1.5 text-sm text-muted">
           {hint}

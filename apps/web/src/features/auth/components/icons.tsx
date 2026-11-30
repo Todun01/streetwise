@@ -26,3 +26,18 @@ export const EyeOffIcon = ({ className = "size-5" }: IconProps) => (
     <path d="M8.3 8.3a2.4 2.4 0 0 0 3.4 3.4M3 3l14 14" />
   </svg>
 );
+
+/** A tick, used in the password checklist and on the terms checkbox. */
+export const CheckIcon = ({ className = "size-4" }: IconProps) => (
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+  </svg>
+);
+
+/** A spinning circle, shown on a button while it is working. */
+export const Spinner = ({ className = "size-5" }: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="none" className={`animate-spin ${className}`} aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="3" opacity="0.25" />
+    <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+  </svg>
+);
