@@ -41,3 +41,10 @@ export const Spinner = ({ className = "size-5" }: IconProps) => (
     <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
   </svg>
 );
+
+/** An arrow pointing left, for "back" links. */
+export const ArrowLeftIcon = ({ className = "size-4" }: IconProps) => (
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M16 10H4m0 0 5-5m-5 5 5 5" />
+  </svg>
+);

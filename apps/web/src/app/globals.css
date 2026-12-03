@@ -952,3 +952,52 @@ html {
   [data-theme="dark"] .veh-tail {
     display: block;
   }
+
+/* =====================================================================
+   Auth screens
+   ===================================================================== */
+   @property --auth-lift { syntax: "<number>"; inherits: true; initial-value: 1; }
+   @property --auth-reveal { syntax: "<number>"; inherits: true; initial-value: 1; }
+   
+   /* the side panel's scene opens once, when the page loads: the dome lifts and the pin appears */
+   .auth-scene {
+     --lift: var(--auth-lift);
+     --reveal: var(--auth-reveal);
+     animation: auth-open 2.4s 0.4s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+   }
+   @keyframes auth-open {
+     from { --auth-lift: 0.07; --auth-reveal: 0; }
+     to { --auth-lift: 1; --auth-reveal: 1; }
+   }
+   /* fit the scene between the logo and the tagline, whatever the screen height */
+   .auth-scene .hero-scene {
+     width: min(100%, calc((100dvh - 22rem) * 1.0526));
+     margin-inline: auto;
+   }
+   /* the road fades in and out, so it arrives from nowhere instead of looking like a cut-out box */
+   .auth-panel .hero-road {
+     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 64%, transparent 84%);
+     mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 64%, transparent 84%);
+   }
+   
+   /* the status illustrations */
+   .art-float { animation: art-float 4.5s ease-in-out infinite; }
+   @keyframes art-float {
+     0%, 100% { transform: translateY(0); }
+     50% { transform: translateY(-8px); }
+   }
+   .art-drop { animation: art-drop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+   @keyframes art-drop {
+     0% { transform: translateY(-60px) scale(0.9); opacity: 0; }
+     60% { opacity: 1; }
+     100% { transform: translateY(0) scale(1); opacity: 1; }
+   }
+   .art-ripple { opacity: 0; animation: art-ripple 2.4s ease-out infinite; }
+   @keyframes art-ripple {
+     0% { transform: scale(0.5); opacity: 0.6; }
+     100% { transform: scale(1.6); opacity: 0; }
+   }
+   @media (prefers-reduced-motion: reduce) {
+     .auth-scene, .art-float, .art-drop, .art-ripple { animation: none; }
+     .art-ripple { opacity: 0.3; }
+   }
