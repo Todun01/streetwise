@@ -32,3 +32,19 @@ export function EnvelopeArt() {
       </div>
     );
   }
+
+  /** A yellow road sign with an exclamation mark: "this link has a problem". */
+export function RoadSignArt() {
+  return (
+    <svg viewBox="0 0 160 180" className="art-float h-36 w-auto" aria-hidden="true">
+      <ellipse cx="80" cy="170" rx="34" ry="5" className="fill-foreground/10" />
+      <rect x="75" y="104" width="10" height="64" rx="3" className="fill-muted/60" />
+      <g transform="translate(80 62) rotate(45)">
+        <rect x="-44" y="-44" width="88" height="88" rx="12" className="fill-primary" />
+        <rect x="-37" y="-37" width="74" height="74" rx="8" fill="none" className="stroke-on-primary" strokeWidth="3" />
+      </g>
+      <rect x="75" y="38" width="10" height="34" rx="5" className="fill-on-primary" />
+      <circle cx="80" cy="86" r="6" className="fill-on-primary" />
+    </svg>
+  );
+}
